@@ -44,3 +44,12 @@ mybatis-flex:
   configuration:
     map-underscore-to-camel-case: false
 
+# MinIO (S3 兼容) 配置
+minio:
+  endpoint: ${MINIO_ENDPOINT:http://localhost:9000}  # MinIO 服务地址
+  accessKey: ${MINIO_ACCESS_KEY:admin}          # MinIO 访问密钥 (用户名)
+  secretKey: ${MINIO_SECRET_KEY:12345678}          # MinIO 访问密钥 (密码)
+  region: ${MINIO_REGION:us-east-1}                  # 区域 (MinIO 通常使用 us-east-1)
+  bucket: ${MINIO_BUCKET:ai-passage-creator}         # 默认桶名称
+  pathStyleAccessEnabled: ${MINIO_PATH_STYLE:true}   # 使用路径风格寻址 (MinIO 必需，避免 DNS 问题)
+
