@@ -53,3 +53,12 @@ minio:
   bucket: ${MINIO_BUCKET:ai-passage-creator}         # 默认桶名称
   pathStyleAccessEnabled: ${MINIO_PATH_STYLE:true}   # 使用路径风格寻址 (MinIO 必需，避免 DNS 问题)
 
+# 短链配置
+shorturl:
+  code-length: 6                        # 短链码长度
+  bloom-filter-enabled: true            # 启用布隆过滤器
+  bloom-filter-expected-insertions: 1000000  # 预期插入元素数量
+  bloom-filter-false-positive-probability: 0.0001  # 误判率
+  visit-statistics-enabled: true        # 启用访问统计
+  max-short-urls: -1                    # 最大短链数量 (-1 表示不限制)
+
